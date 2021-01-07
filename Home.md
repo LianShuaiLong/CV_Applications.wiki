@@ -1,10 +1,11 @@
 Welcome to the CV_Applications wiki!
 # 1. neural-style-transfer
 ##  * Gram矩阵
+
 ##  * LBFGS算法：
 数值优化是许多机器学习算法的核心。一旦你确定用什么模型，并且准备好了数据集，剩下的工作就是训练了。估计模型的参数（训练模型）通常归结为最小化一个多元函数f(x)，其中输入x是一个高维向量，也就是模型参数。换句话说，如果你求解出
 
-$x^2$
+$x^*=argmin_{x}f(x)$
 
 那么x*就是最佳的模型参数
 ### 牛顿法
@@ -51,6 +52,10 @@ $f(x_{n+1})<f(x_n)$
 
 ##  * Hessian矩阵：
 是一个多元函数的二阶偏导数构成的方阵，描述了函数的局部曲率。Hessian矩阵常用于牛顿法解决优化问题，利用Hessian矩阵可判定多元函数的极值问题。在工程实际问题的优化设计中，所列的目标函数往往很复杂，为了使问题简化，常常将目标函数在某点邻域展开成泰勒多项式来逼近原函数，此时函数在某点泰勒展开式的矩阵形式中会涉及到[Hessian矩阵](https://blog.csdn.net/qq_34886403/article/details/83589108)
+
 ![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/Hessian%20Matrix.png)
 ##  * 基于二阶导数的数值优化算法为什么比基于一阶导数的数值优化算法收敛的更快
+从几何上说，牛顿法就是用一个二次曲面去拟合你当前所处位置的局部曲面，而梯度下降法是用一个平面去拟合当前的局部曲面，通常情况下，二次曲面的拟合会比平面更好，所以牛顿法选择的下降路径会更符合真实的最优下降路径
+
+[具体解释](https://www.zhihu.com/question/19723347)
 # 2.matting 
