@@ -99,10 +99,29 @@ $\nabla h(x_{n+1})=g_{n+1}$
 
 $H_{n+1}(x_{n+1}-x_n)=(g_{n+1}-g_n)$
 
-具体推导过程：设$f(x)=\nabla h(x)$,进一步可以得到$f(x_{n+1})-f(x_n)=\nabla h(x_{n+1})-\nabla h(x_n)=g_{n+1}-g_{n}$,根据微分中值定理$f(x_{n+1})-f(x_n)=f^'(\epsilon)(x_{n+1}-x_n)$,进一步可以而得到$f^'(\epsilon)(x_{n+1}-x_n)=g_{n+1}-g_n$
- 
+具体推导过程：设$f(x)=\nabla h(x)$,进一步可以得到$f(x_{n+1})-f(x_n)=\nabla h(x_{n+1})-\nabla h(x_n)=g_{n+1}-g_{n}$
+
+根据微分中值定理$f(x_{n+1})-f(x_n)=(f(\epsilon))^`(x_{n+1}-x_n)$
+
+进一步可以而得到$(f(\epsilon))^`(x_{n+1}-x_n)=g_{n+1}-g_n$
+
+而这里的$(f(\epsilon))^`$就可以用$H_{n+1}$来近似表示
+
+进一步，我们记:$s_{n+1}=x_{n+1}-x_{n}$,$y_{n+1}=g_{n+1}-g_n$
 ​	
- 
+就可以得到$H_{n+1}^-1*y_{n+1}=s_n$,就可以利用$s_{n+1}$和$y_{n+1}$来计算$H_{n+1}^-1$
+
+2.对称条件
+  
+海森矩阵是函数的二阶偏导数矩阵显然满足对称条件，即$H^T=H$
+
+BFGS在上述基础上，又对一个Hessian矩阵添加可额外条件，最终解决了Hessian逆矩阵的估计问题：
+
+![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/BFGS.png)
+
+但我们仍然未解决Hessian庞大的内存占用问题，我们仍然需要保存每次迭代的$s_n$和$y_n$的历史值,L-BFGS算法在BFGS的基础上解决了BFGS算法的内存占用问题：
+
+![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/lbfgs.png)
 
 [参考博客1](https://www.hankcs.com/ml/l-bfgs.html) [参考博客2](https://blog.csdn.net/qq_35733289/article/details/104122158)
 ##  * Hessian矩阵：
