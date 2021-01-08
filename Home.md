@@ -14,6 +14,10 @@ Gram矩阵计算：
 
 ![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/Gram.png)
 
+更具体的：
+
+![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/Gram_cal.png)
+
 向量的内积,也叫向量的点乘，对两个向量执行内积运算，就是对这两个向量对应位一一相乘之后求和的操作，内积的结果是一个标量
 
 **两个向量的内积有什么用呢**？``一个重要的应用就是可以根据内积判断向量a和向量b之间的夹角和方向关系``
@@ -37,38 +41,46 @@ $f(x_{n+1})<f(x_n)$
 
 ![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/taylor.png)
 
-其中，屏幕快照 2016-08-11 下午8.17.05.png和屏幕快照 2016-08-11 下午8.17.24.png分别为目标函数屏幕快照 2016-08-11 下午8.13.06.png在点屏幕快照 2016-08-11 下午8.10.12.png处的梯度和Hessian矩阵。当屏幕快照 2016-08-11 下午8.18.28.png时，上面的近似展开式是成立的。你可能记得微积分中一维泰勒多项式展开，这是其推广。
+其中，$\nabla f(x)$ 和 $\nabla ^2 f(x)$分别为目标函数$f$在点$x_n$的梯度和Hessian矩阵。当$||\Delta x||\to 0$时，上面的近似展开式是成立的。你可能记得微积分中一维泰勒多项式展开，这是其推广。
 
-为了简化符号，将上述二次近似记为屏幕快照 2016-08-11 下午8.21.18.png，我们把生成屏幕快照 2016-08-11 下午8.21.18.png这样的二次近似的迭代算法中的一些概念简记如下：
+为了简化符号，将上述二次近似记为$h_n$，记$x_{n+1}=x_n+\Delta x$，那么上式可以写作：
 
-不失一般性，我们可以记屏幕快照 2016-08-11 下午8.19.33.png，那么上式可以写作：
+![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/appro.png)
 
-屏幕快照 2016-08-11 下午8.22.34.png
+其中$g_n$和$H_n$分别表示目标函数在点$x_n$处的梯度和Hessian矩阵。
+我们想找一个$\Delta x$，使得$f$在$x_n$的二次近似最小。注意上式是$\Delta x$的函数，将上式对$\Delta x$求导：
 
-其中屏幕快照 2016-08-11 下午8.23.12.png和屏幕快照 2016-08-11 下午8.24.27.png分别表示目标函数在点屏幕快照 2016-08-11 下午8.10.12.png处的梯度和Hessian矩阵。
-我们想找一个屏幕快照 2016-08-11 下午8.32.42.png，使得屏幕快照 2016-08-11 下午8.13.06.png在屏幕快照 2016-08-11 下午8.10.12.png的二次近似最小。上式对屏幕快照 2016-08-11 下午8.32.42.png求导：
+![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/gradient.png)
 
-屏幕快照 2016-08-11 下午8.35.10.png
+令导数等于0得到二次近似函数的局部极值点，如果我们假设屏幕快照$f$是凸函数，则$H_n$是正定的，那么局部极值点就是全局极值点（凸二次规划）。
 
-任何使得屏幕快照 2016-08-11 下午8.38.01.png的屏幕快照 2016-08-11 下午8.38.31.png都是屏幕快照 2016-08-11 下午8.38.53.png的局部极值点，如果我们假设屏幕快照 2016-08-11 下午8.13.06.png是凸函数，则屏幕快照 2016-08-11 下午8.24.27.png是正定的，那么局部极值点就是全局极值点（凸二次规划）。
+解出:
 
-解出屏幕快照 2016-08-11 下午8.38.31.png：
+![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/gradient_res.png)
 
-屏幕快照 2016-08-11 下午8.54.55.png
+这就得到了一个很好的搜索方向，在实际应用中，我们一般选择一个步长α，即按照下式更新$x$：
 
-这就得到了一个很好的搜索方向，在实际应用中，我们一般选择一个步长α，即按照下式更新屏幕快照 2016-08-11 下午8.11.00.png：
+![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/update_x.png)
 
-屏幕快照 2016-08-11 下午8.58.16.png
-
-使得屏幕快照 2016-08-11 下午8.59.06.png相比f(x).png的减小量最大化。
+使得$f(x_{n+1})$相对于$f(x_n)$的减小量最大化。
 迭代算法伪码：
 
-屏幕快照 2016-08-11 下午9.03.34.png
+![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/update_process.png)
+步长α的确定可以采用任何line search算法，其中最简单的一种是backtracking line search。该算法简单地选取越来越小的步长α，直到$f$的值小到满意为止
+``pytorch里面的LBFGS算法中该取值默认为1``
 
-步长α的确定可以采用任何line search算法，其中最简单的一种是backtracking line search。该算法简单地选取越来越小的步长α，直到屏幕快照 2016-08-11 下午8.13.06.png的值小到满意为止
-牛顿法最大的问题在于我们必须计算海森矩阵的逆,对许多函数而言，海森矩阵可能根本无法计算，更不用说表示出来求逆了。
+**``牛顿法最大的问题在于我们必须计算海森矩阵的逆,对许多函数而言，海森矩阵可能根本无法计算，更不用说表示出来求逆了。``**
 
-所以，在实际应用中牛顿法很少用于大型的优化问题。但，即便我们不求出屏幕快照 2016-08-11 下午8.13.06.png在屏幕快照 2016-08-11 下午8.10.12.png的精确屏幕快照 2016-08-12 下午8.38.44.png，而使用一个近似的替代值。
+所以，在实际应用中牛顿法很少用于大型的优化问题。但我们可以对海森矩阵做近似求解，也可以用来优化问题。
+
+### 拟牛顿法
+拟牛顿法采用QuasiUpdate的策略生成$H_n^-1$,算法更新模型参数步骤如下：
+
+![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/fake_newton.png)
+
+跟牛顿法相比，只是把屏幕快照 $H_n^ -1$的计算交给了QuasiUpdate。为了辅助QuasiUpdate，计算了几个中间变量。QuasiUpdate只需要上个迭代的${H_n}^-1$,输入和梯度的变化量（$s_n$和$g_n$）。如果QuasiUpdate能够返回精确的$\nabla{f(x)}^2$的逆，则拟牛顿法等价于牛顿法。
+
+``注意我们唯一用到海森矩阵的逆的地方就是求它与梯度的乘积，所以我们根本不需要在内存中将其显式地、完全地表示出来。这对接下来要阐述的L-BFGS特别有用。``
 
 [参考博客](https://www.hankcs.com/ml/l-bfgs.html)
 ##  * Hessian矩阵：
