@@ -75,13 +75,32 @@ $f(x_{n+1})<f(x_n)$
 所以，在实际应用中牛顿法很少用于大型的优化问题。但我们可以对海森矩阵做近似求解，也可以用来优化问题。
 
 ### 拟牛顿法
-拟牛顿法采用QuasiUpdate的策略生成$H_n^-1$,算法更新模型参数步骤如下：
+拟牛顿法采用QuasiUpdate的策略生成$H_n^-1$,基本思路是利用优化过程中的变量自身和它的梯度信息估计Hessian矩阵
+
+算法更新模型参数步骤如下：
 
 ![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/fake_newton.png)
 
 跟牛顿法相比，只是把屏幕快照 $H_n^ -1$的计算交给了QuasiUpdate。为了辅助QuasiUpdate，计算了几个中间变量。QuasiUpdate只需要上个迭代的${H_n}^-1$,输入和梯度的变化量（$s_n$和$g_n$）。如果QuasiUpdate能够返回精确的$\nabla{f(x)}^2$的逆，则拟牛顿法等价于牛顿法。
 
 ``注意我们唯一用到海森矩阵的逆的地方就是求它与梯度的乘积，所以我们根本不需要在内存中将其显式地、完全地表示出来。这对接下来要阐述的L-BFGS特别有用。``
+
+在估计过程中Hessian矩阵必须满足的两个条件：
+
+1.正割条件(Secant Condition)
+
+Secant Condition约束使得在$x_n$处对$f$的二阶近似对于$x_n$的梯度与$f$对于$x_n$的梯度相等，于是我们可以得到：
+
+$\nabla h(x_n)$=$g_n$
+
+$\nable h(x_{n+1})=$g_{n+1}$
+
+根据``微分中值定理``,我们可以得到:
+
+$H_{n+1}(x_{n+1}-x_n)=(g_{n+1}-g_n)$
+ 
+​	
+ 的梯度相等，于是得到如下条件
 
 [参考博客1](https://www.hankcs.com/ml/l-bfgs.html) [参考博客2](https://blog.csdn.net/qq_35733289/article/details/104122158)
 ##  * Hessian矩阵：
