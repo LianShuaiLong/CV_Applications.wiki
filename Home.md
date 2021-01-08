@@ -66,6 +66,7 @@ $f(x_{n+1})<f(x_n)$
 迭代算法伪码：
 
 ![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/neural-style-transfer/wiki/update_process.png)
+
 步长α的确定可以采用任何line search算法，其中最简单的一种是backtracking line search。该算法简单地选取越来越小的步长α，直到$f$的值小到满意为止
 ``pytorch里面的LBFGS算法中该取值默认为1``
 
