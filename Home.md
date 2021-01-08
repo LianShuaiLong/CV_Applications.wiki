@@ -93,14 +93,14 @@ Secant Condition约束使得在$x_n$处对$f$的二阶近似对于$x_n$的梯度
 
 $\nabla h(x_n)$=$g_n$
 
-$\nable h(x_{n+1})=$g_{n+1}$
+$\nabla h(x_{n+1})=$g_{n+1}$
 
 根据``微分中值定理``,我们可以得到:
 
 $H_{n+1}(x_{n+1}-x_n)=(g_{n+1}-g_n)$
  
 ​	
- 的梯度相等，于是得到如下条件
+ 
 
 [参考博客1](https://www.hankcs.com/ml/l-bfgs.html) [参考博客2](https://blog.csdn.net/qq_35733289/article/details/104122158)
 ##  * Hessian矩阵：
