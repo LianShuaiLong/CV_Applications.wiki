@@ -1,4 +1,3 @@
-Welcome to the CV_Applications wiki!
 # 1. neural-style-transfer
 ##  * Gram矩阵
 深度学习中经典的风格迁移大体流程是：
