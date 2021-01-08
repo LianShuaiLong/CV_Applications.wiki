@@ -99,7 +99,7 @@ $\nabla h(x_{n+1})=g_{n+1}$
 
 $H_{n+1}(x_{n+1}-x_n)=(g_{n+1}-g_n)$
 
-具体推导过程：设$f(x)=\nabla h(x)$,进一步可以得到$f(x_{n+1})-f(x_n)=\nabla h(x_{n+1})-\nabla h(x_n)=g_{n+1}-g_{n}$
+具体推导过程：设$f(x)=\nabla h(x)$,进一步可以得到$f(x_{n+1})-f(x_n)=\nabla h(x_{n+1})-\nabla h(x_n)=g_{n+1}-g_{n}$,根据微分中值定理$f(x_{n+1})-f(x_n)=f^'(\epsilon)(x_{n+1}-x_n)$,进一步可以而得到$f^'(\epsilon)(x_{n+1}-x_n)=g_{n+1}-g_n$
  
 ​	
  
