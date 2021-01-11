@@ -21,6 +21,10 @@ detail prediction用来区分前景与背景的过度区域，判断该区域的
 
 Modnet网络结构图:
 
-![image]()
+![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/matting/wiki/Modnet.png)
+
+网络包括:(1).low-resolution branch S;(2).High-Resolution Branch D;(3).Fusion Branch F
+
+其中S里面使用了channel-wise attention的SE-Block,``we notice that some channels have more accurate semantics than others,Besides, the indices of these channels vary in different images``
 
 [参考文献1](https://zh.wikipedia.org/wiki/%E5%BD%B1%E5%83%8F%E5%8E%BB%E8%83%8C)
