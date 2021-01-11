@@ -27,6 +27,6 @@ Modnet网络结构图:
 
 S里面使用了channel-wise attention的SE-Block,``we notice that some channels have more accurate semantics than others,Besides, the indices of these channels vary in different images``，S branch的监督信号：**thumbnail of the ground truth matte αg**，通过将gt的matte进行downsample+Gauss blur(可以去掉一些语义分割用不到的细节信息)，损失函数采用L2范数，因为人像mask应该是smooth的
 
-D
+D的输入由三部分组成：1.原始图像I 2.S的中间特征 3.S的输出(人像语义分割图)，D整体是一个Encoder-Decoder结构，S的输出作为Decoder输入的一部分。D的监督信号是
 
 [参考文献1](https://zh.wikipedia.org/wiki/%E5%BD%B1%E5%83%8F%E5%8E%BB%E8%83%8C)
