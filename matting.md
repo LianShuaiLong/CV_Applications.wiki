@@ -9,4 +9,18 @@ Alpha matting的数学模型：$I=\alpha F+(1-\alpha)B$
 
 现有算法有一类会将Trimap和原图同时作为输入(Trimap-based);另外有一类则不用Trimap，是一种Trimap-free的算法，Modnet属于后者。
 
+# Modnet
+
+**base idea: trimap-free = trimap prediction + trimap-based matting**
+
+**Modnet: trimap-free = semantic estimation +  detail prediction +  semantic-detail fusion**
+
+其中semantic estimation主要作用是预测人像的整体轮廓，一个粗略的前景mask就足够了，可以用一个低分辨率的监督信号
+
+detail prediction用来区分前景与背景的过度区域，判断该区域的点究竟属于前景人像还是背景区域，这部分用来预测边缘细节，所以需要高分辨率的监督信号
+
+Modnet网络结构图:
+
+![image]()
+
 [参考文献1](https://zh.wikipedia.org/wiki/%E5%BD%B1%E5%83%8F%E5%8E%BB%E8%83%8C)
