@@ -25,8 +25,31 @@ Modnet网络结构图:
 
 网络包括:**(1).low-resolution branch S;(2).High-Resolution Branch D;(3).Fusion Branch F**
 
-S里面使用了channel-wise attention的SE-Block,``we notice that some channels have more accurate semantics than others,Besides, the indices of these channels vary in different images``，S branch的监督信号：**thumbnail of the ground truth matte αg**，通过将gt的matte进行downsample+Gauss blur(可以去掉一些语义分割用不到的细节信息)，损失函数采用L2范数，因为人像mask应该是smooth的
+(1).S里面使用了channel-wise attention的SE-Block,``we notice that some channels have more accurate semantics than others,Besides, the indices of these channels vary in different images``，S branch的监督信号：**thumbnail of the ground truth matte αg**，通过将gt的matte进行downsample+Gauss blur(可以去掉一些语义分割用不到的细节信息)，损失函数采用L2范数，因为人像mask应该是smooth的
 
-D的输入由三部分组成：1.原始图像I 2.S的中间特征 3.S的输出(人像语义分割图)，D整体是一个Encoder-Decoder结构，S的输出作为Decoder输入的一部分。D的监督信号是
+(2).D的输入由三部分组成：1.原始图像I 2.S的中间特征 3.S的输出(人像语义分割图)，D整体是一个Encoder-Decoder结构，S的输出作为Decoder输入的一部分。D的监督信号是：
+
+$\iota_d=m_d||d_p-\alpha_g||_1$
+
+其中$m_d$是对$\alpha_g$(gt)进行$dilate(\alpha_g)-erode(\alpha_g)$操作得到的**人像到背景的过度区域**,当$m_d=1$时，代表的是该像素点处于过度区域，否则$m_d=0$,可以看出来$m_d=1$所代表的区域就是Trimap里面的unknown区域。``Although dp may contain inaccurate values for the pixels with md = 0,it has high precision for the pixels with md = 1.``是说虽然对于$m_d=0$的区域D branch预测的可能不准确，但是对于$m_d=1$的区域D branch预测的精度会很高，因为对于确定区域(Trimap中的前景和背景区域),$m_d$的取值为0，而对于Unknown区域，$m_d$的取值为1，所以$m_d$在这里起到了一个attention的作用
+
+注：
+
+``腐蚀：腐蚀会把物体的边界腐蚀掉，卷积核沿着图像滑动，如果卷积核对应的原图的所有像素值为1，那么中心元素就保持原来的值，否则变为零。主要应用在去除白噪声，也可以断开连在一起的物体。``
+
+``膨胀：卷积核所对应的原图像的像素值只要有一个是1，中心像素值就是1.一般在除噪声，先腐蚀再膨胀，因为腐蚀在去除白噪声的时候也会使图像缩小，所以我们之后要进行膨胀。当然也可以用来将两者物体分开``
+
+``膨胀后的结果减去腐蚀后的结果常用来做边缘检测。``
+
+**推测的设计原理：S branch是用来做sementic estimation的，需要用到高层语义信息，所以S branch的Encoder结构较深; D branch是用来进行detail prediction的，需要用到浅层特征，如果能够再有额外的信息输入，那么D branch完全可以利用一个较浅/窄的带有skip-connection的Encoder-Decoder结构，较浅的网络结构可以在保证网络非线性的前提下尽可能保留有效信息用于detail prediction**
+
+(3).F的输入由两部分组成:$Upsample(S(I))$和$D(I,S(I))$,监督信号为:$L_\alpha=||\alpha_p−\alpha_g||_1+L_c$ ,$L_c$用来度量利用$\alpha_p$以及前景gt，背景gt合成的图像合成的RGB图与原图之间的相似度
+
+训练网络所用loss:
+
+$L=\lambda_s(L_s)+\lambda_d(L_d)+\lambda_\alpha(L_\alpha)$ ,$\lambda_s=1,\lambda_d=10,\lambda_\alpha=1$
+
 
 [参考文献1](https://zh.wikipedia.org/wiki/%E5%BD%B1%E5%83%8F%E5%8E%BB%E8%83%8C)
+
+[参考文献2](https://www.cnblogs.com/wojianxin/p/12545642.html)
