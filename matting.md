@@ -50,6 +50,6 @@ $\iota_d=m_d||d_p-\alpha_g||_1$
 $L=\lambda_s(L_s)+\lambda_d(L_d)+\lambda_\alpha(L_\alpha)$ ,$\lambda_s=1,\lambda_d=10,\lambda_\alpha=1$
 
 
-[参考文献1](https://zh.wikipedia.org/wiki/%E5%BD%B1%E5%83%8F%E5%8E%BB%E8%83%8C)
+[参考文献1-影像去背wiki百科](https://zh.wikipedia.org/wiki/%E5%BD%B1%E5%83%8F%E5%8E%BB%E8%83%8C)
 
-[参考文献2](https://www.cnblogs.com/wojianxin/p/12545642.html)
+[参考文献2-图像形态学操作:膨胀和腐蚀](https://www.cnblogs.com/wojianxin/p/12545642.html)
