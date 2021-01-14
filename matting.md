@@ -76,7 +76,7 @@ $\iota_d=m_d||d_p-\alpha_g||_1$
 
 $L=\lambda_s(L_s)+\lambda_d(L_d)+\lambda_\alpha(L_\alpha)$ ,$\lambda_s=1,\lambda_d=10,\lambda_\alpha=1$
 
-* 关于D branch的loss的一些思考：D branch主要是为了得到人像到背景过度区域(unknown区域)的$\alpha$值,所以重点应该在unknown区域，对于确定的前景区域和确定的背景区域，可以使用在loss的贡献值为0将其屏蔽掉，具体来说，就是利用$m_d=0$将其屏蔽掉；那么此处你可能有些疑问，既然D branch的重点在unknown区域，为什么不直接用$m_d*\alpha_g$做监督信号？这里我自己的理解就是一句话，"减轻D branch的任务压力",D 的任务是预测detail，我们很难保证任务前景部分/背景部分没有类似人物发丝的detail，如果我们利用后者做监督信号，那么D的任务就无形中包含了"区别detail是否在unknown区域"的任务，这个任务对于D branch是没有必要的，所以我们直接利用$m_d=0$reweight的方式将其屏蔽掉即可；退一步说，即使D branch的输出结果里面在确定前景和确定背景区域有很多detail，F branch也是可以在$\alpha_g$的监督信号下利用前景的detail信息同时去掉背景的detail信息的。
+* 关于D branch的loss的一些思考：D branch主要是为了得到人像到背景过度区域(unknown区域)的$\alpha$值,所以重点应该在unknown区域，对于确定的前景区域和确定的背景区域，可以使用在loss的贡献值为0将其屏蔽掉，具体来说，就是利用$m_d=0$将其屏蔽掉；那么此处你可能有些疑问，既然D branch的重点在unknown区域，为什么不直接用$m_d*\alpha_g$做监督信号？这里我自己的理解就是一句话，**"减轻D branch的任务压力"**,D 的任务是预测detail，我们很难保证任务前景部分/背景部分没有类似人物发丝的detail，如果我们利用后者做监督信号，那么D的任务就无形中包含了"区别detail是否在unknown区域"的任务，这个任务对于D branch是没有必要的，所以我们直接利用$m_d=0$reweight的方式将其屏蔽掉即可；退一步说，即使D branch的输出结果里面在确定前景和确定背景区域有很多detail，F branch也是可以在$\alpha_g$的监督信号下利用前景的detail信息同时去掉背景的detail信息的。
 
 [参考文献1-影像去背wiki百科](https://zh.wikipedia.org/wiki/%E5%BD%B1%E5%83%8F%E5%8E%BB%E8%83%8C)
 
