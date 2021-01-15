@@ -80,13 +80,23 @@ $L=\lambda_s(L_s)+\lambda_d(L_d)+\lambda_\alpha(L_\alpha)$ ,$\lambda_s=1,\lambda
 
 ## SOC in MODNet
 
-SOC是MODNet里面用于transfer learning的一种自监督策略，具体的思路是在将MODNet迁移到一个新的没有label的domain时
+SOC是MODNet里面用于transfer learning的一种自监督策略
+
+具体的思路是在将MODNet迁移到一个新的没有label的domain时：
 
 1.F branch输出在unknown区域的取值应该与D branch的输出一致
+
 2.F branch输出在确定前景与确定背景区域的取值应该与S branch的输出一致
 
 具体做法：
 
+对于F branch的输出$\alpha_p$,通过下面两个方面进行一致性约束：
+
+1.$dilate(\alpha_p)-erode(\alpha_p)==d_p$
+
+2.$Gaussblur(downsample(\alpha_p))==S_p$
+
+但是对于约束2，会导致$\alpha_p$变得模糊。。。。。。
 
 
 [参考文献1-影像去背wiki百科](https://zh.wikipedia.org/wiki/%E5%BD%B1%E5%83%8F%E5%8E%BB%E8%83%8C)
