@@ -98,7 +98,7 @@ SOC是MODNet里面用于transfer learning的一种自监督策略
 
 2.对于约束2，$||Gaussblur(downsample(\tilde{\alpha_p}))-\tilde{s_p}||_2$
 
-但是对于约束2，会导致$\tilde{\alpha_p}$变得模糊,进而在约束1的条件下是的D branch的输出$\tilde{d_p}$变得模糊，为了防止这种情况，在应用SOC前，先经$M$复制一份$M'$，并且固定好$M'$的参数，记$M'$中D branch的输出为$\tilde{d'_p}$，为了防止$\tilde{d_p}$变得模糊，利用$\tilde{d'_p}$对$\tilde{d_p}$加上约束$\tilde{m_d}*||\tilde{d'_p}-\tilde{d_p}||=0$
+但是对于约束2，会导致$\tilde{\alpha_p}$变得模糊(这个应该是作者实验得出的结论，单单通过约束2我觉得无法得出的这样的结论),进而在约束1的条件下使得D branch的输出$\tilde{d_p}$变得模糊，为了防止这种情况，在应用SOC前，先经$M$复制一份$M'$，并且固定好$M'$的参数，记$M'$中D branch的输出为$\tilde{d'_p}$，为了防止$\tilde{d_p}$变得模糊，利用$\tilde{d'_p}$对$\tilde{d_p}$加上约束$\tilde{m_d}*||\tilde{d'_p}-\tilde{d_p}||=0$
 
 这样以来利用SOC进行迁移学习的整体loss为：$l_{cons}+l_{dd}=\frac{1}{2}||Gaussblur(downsample(\tilde{\alpha_p}))-\tilde{s_p}||_2+\tilde{m_d}||\alpha_p-\tilde{d_p}||_1+\tilde{m_d}||\tilde{d'_p}-\tilde{d_p}||_1$
 
