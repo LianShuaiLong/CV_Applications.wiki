@@ -92,11 +92,15 @@ SOC是MODNet里面用于transfer learning的一种自监督策略
 
 对于F branch的输出$\alpha_p$,通过下面两个方面进行一致性约束：
 
-1.$dilate(\alpha_p)-erode(\alpha_p)==d_p$
+首先记：$\tilde{s_p},\tilde{d_p},\tilde{\alpha_p}=M(\tilde{I})$
 
-2.$Gaussblur(downsample(\alpha_p))==S_p$
+1.对于约束1,$\tilde{\tilde{m_d}}=dilate(\tilde{\alpha_p})-erode(\tilde{\alpha_p})$,$\tilde{m_d}*||\alpha_p-\tilde{d_p}||~0$
 
-但是对于约束2，会导致$\alpha_p$变得模糊。。。。。。
+2.对于约束2，$||Gaussblur(downsample(\tilde{\alpha_p}))-\tilde{s_p}||_2$
+
+但是对于约束2，会导致$\tilde{\alpha_p}$变得模糊,进而在约束1的条件下是的D branch的输出$\tilde{d_p}$变得模糊，为了防止这种情况，在应用SOC前，先经$M$复制一份$M^'$，并且固定好$M_'$的参数，记$M^'$中D branch的输出为$tilde{d_p^'}$，为了防止$\tilde{d_p}$变得模糊，利用$\tilde{d_p^'}$加上约束$\tilde{m_d}*||tilde{d_p^'}-\tilde{d_p}||=0$
+
+这样以来利用SOC进行迁移学习的整体loss为：$l_{cons}=frac{1}{2}$
 
 
 [参考文献1-影像去背wiki百科](https://zh.wikipedia.org/wiki/%E5%BD%B1%E5%83%8F%E5%8E%BB%E8%83%8C)
