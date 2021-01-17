@@ -98,10 +98,21 @@ SOC是MODNet里面用于transfer learning的一种自监督策略
 
 2.对于约束2，$||Gaussblur(downsample(\tilde{\alpha_p}))-\tilde{s_p}||_2$
 
-但是对于约束2，会导致$\tilde{\alpha_p}$变得模糊,进而在约束1的条件下是的D branch的输出$\tilde{d_p}$变得模糊，为了防止这种情况，在应用SOC前，先经$M$复制一份$M^\grave$，并且固定好$M^`$的参数，记$M^`$中D branch的输出为$tilde{d_p^`}$，为了防止$\tilde{d_p}$变得模糊，利用$\tilde{d_p^`}$加上约束$\tilde{m_d}*||tilde{d_p^`}-\tilde{d_p}||=0$
+但是对于约束2，会导致$\tilde{\alpha_p}$变得模糊,进而在约束1的条件下是的D branch的输出$\tilde{d_p}$变得模糊，为了防止这种情况，在应用SOC前，先经$M$复制一份$M'$，并且固定好$M'$的参数，记$M'$中D branch的输出为$\tilde{d'_p}$，为了防止$\tilde{d_p}$变得模糊，利用$\tilde{d'_p}$对$\tilde{d_p}$加上约束$\tilde{m_d}*||\tilde{d'_p}-\tilde{d_p}||=0$
 
-这样以来利用SOC进行迁移学习的整体loss为：$l_{cons}=frac{1}{2}$
+这样以来利用SOC进行迁移学习的整体loss为：$l_{cons}+l_{dd}=\frac{1}{2}||Gaussblur(downsample(\tilde{\alpha_p}))-\tilde{s_p}||_2+\tilde{m_d}||\alpha_p-\tilde{d_p}||_1+\tilde{m_d}||\tilde{d'_p}-\tilde{d_p}||_1$
 
+关于SOC部分的思考：
+
+1.对于1的一致性约束我感觉完全没问题，所以在在迁移学习过程中区分绝对前景和绝对背景的能力还是可以满足要求的
+
+2.对于2的约束，$M'$的存在其实已经假定$M'$对我们所需要的细节信息可以完全提取出来(可能会有多余的细节)，这样才能在$M'$输出$\tilde{d'_p}$的监督下保证$\tilde{d_p}$可以对Unknown区域的预测是准确的，利用$\tilde{d'_p}$监督$\tilde{d_p}$,进一步利用$\tilde{d_p}$监督$\tilde{\alpha_p}$的Unknown区域
+
+这部分具体的效果我觉得需要训练来决定.(自监督策略一定要从各种方面挖掘自身的有效信息，比如SOC中的$M'$)
+
+## OFD策略
+
+OFD策略是MODNet提出的针对video matting时可能会存在的'闪烁'现象，对于场景变化较慢的视频可以利用前后帧对应位置像素值的平均值作为'闪烁点'的新的像素取值，但是对于场景变化较快的视频，该策略可能会达到适得其反的作用。
 
 [参考文献1-影像去背wiki百科](https://zh.wikipedia.org/wiki/%E5%BD%B1%E5%83%8F%E5%8E%BB%E8%83%8C)
 
