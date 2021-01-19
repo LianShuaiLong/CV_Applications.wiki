@@ -18,10 +18,12 @@ ViT: **尽可能地将NLP领域的transformer不作修改地搬到CV领域来**
 * 当patch的大小变化时候，输入到transformer的向量$P^2C$大小也会变化
   为了避免模型结构受到patch size的影响，作者对上述过程得到的flattened patches向量做了Linear Projection(线性投影)，将不同长度的flattened patch向量转化为固定长度的向量（记做D维向量）
 ![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/classification/ViT/wiki/linear_projection.jpg)
+
 通过上述两个步骤就实现了：HxWxC->NxPxPxC->Nx$P^2C$->NxD,输入三维图像到序列数据之间的转换
 
 * transformer模型本身是没有位置信息的，而CV中的patch是有位置信息的。
   用position embedding将位置信息加到模型中去，如下图所示编号有0-9的紫色框表示各个位置的position embedding，而紫色框旁边的粉色框则是经过linear projection之后的flattened patch向量。文中采用将position embedding（即图中紫色框）和patch embedding（即图中粉色框）相加的方式结合position信息
+
 ![image](https://github.com/LianShuaiLong/CV_Applications/blob/master/classification/ViT/wiki/position-embedding.png)
 
 
