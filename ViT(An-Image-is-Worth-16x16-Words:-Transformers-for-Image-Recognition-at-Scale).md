@@ -25,4 +25,6 @@ ViT: **尽可能地将NLP领域的transformer不作修改地搬到CV领域来**
 
 [1.知乎解读](https://zhuanlan.zhihu.com/p/266311690)
 
-[2.muti-head self-attention](https://zhuanlan.zhihu.com/p/47282410)
+[2.muti-head self-attention⭐⭐⭐⭐](https://zhuanlan.zhihu.com/p/47282410)
+
+[3.multi-head self-attention⭐⭐⭐⭐⭐](https://zhuanlan.zhihu.com/p/109983672)
